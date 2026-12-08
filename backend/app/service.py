@@ -77,6 +77,11 @@ def 囊面卸净() -> dict:
     con = connect()
     for t in ("可分账", "归还笺廊", "胀缩鼓", "水位钉板", "客机囊签", "宿页仓"):
         con.execute(f"DELETE FROM {t}")
+    for t in ("幂等键册", "幂等证册"):
+        try:
+            con.execute(f"DELETE FROM {t}")
+        except Exception:
+            pass
     gen = int(con.execute("SELECT 值 FROM 元 WHERE 键='囊面世代'").fetchone()["值"]) + 1
     con.execute("UPDATE 元 SET 值=? WHERE 键='囊面世代'", (str(gen),))
     con.commit()
